@@ -14,7 +14,7 @@
     "href": "index.html#slides",
     "title": "Introduction to SAS",
     "section": "Slides",
-    "text": "Slides\n\nIntroduction to SAS\nSAS Tables and Libraries\nExploring Data with Procedures\nFormats, Sorting, and the DATA Step\nConditional Processing and Plotting\nMore Plots: SGPLOT, SGPANEL, and Exporting\nInside the DATA Step: the PDV\nBY Groups and Merging",
+    "text": "Slides\n\nIntroduction to SAS\nSAS Tables and Libraries\nExploring Data with Procedures\nFormats, Sorting, and the DATA Step\nConditional Processing and Plotting\nMore Plots: SGPLOT, SGPANEL, and Exporting\nInside the DATA Step: the PDV\nBY Groups and Merging\nReshaping Data and DO Loops\nStatistical Tests in SAS",
     "crumbs": [
       "Welcome"
     ]
@@ -1617,6 +1617,416 @@
     "text": "8.28 One-to-many in SAS\nImport class_tests.csv, sort it, and merge it with class_all.\n\nproc import datafile=\"~/class_tests.csv\" out=tests dbms=csv replace;\nrun;\n\nproc sort data=tests;\n    by Name Grade;\nrun;\n\ndata class_tests;\n    merge class_all tests;\n    by Name Grade;\nrun;\n\nproc print data=class_tests;\nrun;\n\n\n\nThe Print Procedure\n\n\n\n\nObs\nName\nAge\nWeight\nHeight\nGrade\nGPA\nSubject\nTestScore\n\n\n\n\n1\nAlex Smith\n20\n145.6\n5.8\nJunior\n3.27\nMath\n98\n\n\n2\nAlex Smith\n20\n145.6\n5.8\nJunior\n3.27\nEnglish\n94\n\n\n3\nCasey Nguyen\n22\n140.8\n5.5\nSenior\n3.91\nEnglish\n88\n\n\n4\nCasey Nguyen\n22\n140.8\n5.5\nSenior\n3.91\nMath\n95\n\n\n5\nJamie Wilson\n20\n165.7\n5.9\nSophomore\n2.74\nEnglish\n81\n\n\n6\nJordan Brown\n19\n170.3\n6\nFreshman\n2.89\nMath\n89\n\n\n7\nJordan Brown\n19\n170.3\n6\nFreshman\n2.89\nEnglish\n76\n\n\n8\nMorgan Davis\n20\n155\n5.7\nSophomore\n3.42\nEnglish\n85\n\n\n9\nRiley Garcia\n19\n182.1\n6.1\nFreshman\n3.05\nMath\n72\n\n\n10\nSam Patel\n21\n128.9\n5.3\nJunior\n3.58\nMath\n90\n\n\n11\nTaylor Lee\n21\n132.4\n5.4\nSenior\n3.65\nMath\n91\n\n\n\n\n\n\n\n\n\nThe output has 11 rows. Alex, Casey, and Jordan each have two tests, so they each get two rows, with their information repeated. Jamie, Morgan, Riley, Sam, and Taylor have one test each.\nThis pattern is really common: customers and their orders, patients and their visits, players and their games. One table describes the people, the other describes the events, and merging puts each event next to the person’s information.\n\n\n\n\n\n\nTipCheck yourself: why is Kristian’s Pass N in the quiz example?\n\n\n\n\n\nHis Total was missing, and SAS treats missing as smaller than any number, so Total &gt;= 15 was false.\n\n\n\n\n\n\n\n\n\nTipCheck yourself: what is the difference between WHERE and a subsetting IF?\n\n\n\n\n\nWHERE filters before rows enter the PDV, so it only sees columns from the input table. A subsetting IF filters inside the PDV, so it can use new and temporary columns like LAST.Restaurant.\n\n\n\n\n\n\n\n\n\nTipCheck yourself: what must we do before using BY?\n\n\n\n\n\nSort the data by the BY columns, in a DATA step with BY and before a merge.\n\n\n\n\n\n\n\n\n\nTipCheck yourself: what is the difference between SET with two tables and MERGE?\n\n\n\n\n\nSET stacks rows on top of each other. MERGE puts columns side by side, matched by the BY columns.",
     "crumbs": [
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>BY Groups and Merging</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html",
+    "href": "chapters/09-reshape-do-loops.html",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "",
+    "text": "9.1 Agenda",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#agenda",
+    "href": "chapters/09-reshape-do-loops.html#agenda",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "",
+    "text": "Recall: the PDV, conditionals, and BY groups\nReshaping data with a DATA step\nReshaping data with PROC TRANSPOSE\nIterative DO loops\nConditional DO loops: DO UNTIL and DO WHILE",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#recall",
+    "href": "chapters/09-reshape-do-loops.html#recall",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.2 Recall",
+    "text": "9.2 Recall\n\n\n\n\n\n\n\nPDV\nDROP keeps the column in the PDV until the row is written\n\n\nConditionals\nWHERE decides which values go into the PDV. IF uses the values in the PDV right now.\n\n\nBY\ntells SAS how our rows are grouped, and creates FIRST. and LAST. columns in the PDV",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#restructuring-data",
+    "href": "chapters/09-reshape-do-loops.html#restructuring-data",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.3 Restructuring data",
+    "text": "9.3 Restructuring data\nWe can change our tables from long to wide, or from wide to long, in 2 ways:\n\nusing a DATA step\nusing PROC TRANSPOSE\n\n\n\nLong: one row per score\n\n\n\nStudent\nRestaurant\nCategory\nScore\n\n\nVince\nKings\nFood Quality\n7\n\n\nVince\nKings\nService\n8\n\n\nVince\nFuji\nFood Quality\n9\n\n\nVince\nFuji\nService\n6\n\n\n\n\nWide: one row per student and restaurant\n\n\n\nStudent\nRestaurant\nFoodQuality\nService\n\n\nVince\nKings\n7\n8\n\n\nVince\nFuji\n9\n6",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#data-step-long-to-wide",
+    "href": "chapters/09-reshape-do-loops.html#data-step-long-to-wide",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.4 DATA step: long to wide",
+    "text": "9.4 DATA step: long to wide\nFirst, sort by the columns that make one wide row.\nproc sort data=ma505.food_surv out=food_surv_sort;\n    by Student Restaurant;\nrun;\n\ndata wide_food_survey;\n    set food_surv_sort;\n    by Student Restaurant;\n\n    retain FoodQuality Service;keep the first score while we read the second row\n    drop Category Score;\n\n    if Category = \"Food Quality\" then FoodQuality = Score;\n    else if Category = \"Service\" then Service = Score;\n\n    if Last.Restaurant then output;write one row, once both scores are in the PDV\nrun;\n\nlibname ma505 \"~\";    /* skip if your autoexec does this */\n\nproc sort data=ma505.food_surv out=food_surv_sort;\n    by Student Restaurant;\nrun;\n\ndata wide_food_survey;\n    set food_surv_sort;\n    by Student Restaurant;\n    retain FoodQuality Service;\n    drop Category Score;\n    if Category = \"Food Quality\" then FoodQuality = Score;\n    else if Category = \"Service\" then Service = Score;\n    if Last.Restaurant then output;\nrun;\n\nproc print data=wide_food_survey;\nrun;\n\n\n\nThe Print Procedure\n\n\n\n\nObs\nStudent\nRestaurant\nFoodQuality\nService\n\n\n\n\n1\nAbi\nFuji\n10\n9.0\n\n\n2\nAbi\nJamaican Grill\n8\n9.0\n\n\n3\nAbi\nKings\n9\n9.0\n\n\n4\nJon\nFuji\n8\n6.0\n\n\n5\nJon\nJamaican Grill\n7\n8.0\n\n\n6\nJon\nKings\n7\n7.0\n\n\n7\nKristian\nFuji\n.\n.\n\n\n8\nKristian\nJamaican Grill\n.\n.\n\n\n9\nKristian\nKings\n.\n.\n\n\n10\nMaria\nFuji\n8\n7.0\n\n\n11\nMaria\nJamaican Grill\n7\n7.0\n\n\n12\nMaria\nKings\n6\n7.0\n\n\n13\nVince\nFuji\n9\n6.0\n\n\n14\nVince\nJamaican Grill\n8\n6.5\n\n\n15\nVince\nKings\n7\n8.0",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#data-step-wide-to-long",
+    "href": "chapters/09-reshape-do-loops.html#data-step-wide-to-long",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.5 DATA step: wide to long",
+    "text": "9.5 DATA step: wide to long\nEach wide row becomes two long rows, so we use OUTPUT twice.\ndata long_food_survey;\n    set wide_food_survey;\n\n    Category = \"Food Quality\";\n    Score = FoodQuality;\n    output;first row: the food quality score\n\n    Category = \"Service\";\n    Score = Service;\n    output;second row: the service score\n\n    drop FoodQuality Service;\nrun;\n\ndata long_food_survey;\n    set wide_food_survey;\n\n    Category = \"Food Quality\";\n    Score = FoodQuality;\n    output;\n\n    Category = \"Service\";\n    Score = Service;\n    output;\n\n    drop FoodQuality Service;\nrun;\n\nproc print data=long_food_survey;\nrun;\n\n\n\nThe Print Procedure\n\n\n\n\nObs\nStudent\nRestaurant\nCategory\nScore\n\n\n\n\n1\nAbi\nFuji\nFood Quality\n10.0\n\n\n2\nAbi\nFuji\nService\n9.0\n\n\n3\nAbi\nJamaican Grill\nFood Quality\n8.0\n\n\n4\nAbi\nJamaican Grill\nService\n9.0\n\n\n5\nAbi\nKings\nFood Quality\n9.0\n\n\n6\nAbi\nKings\nService\n9.0\n\n\n7\nJon\nFuji\nFood Quality\n8.0\n\n\n8\nJon\nFuji\nService\n6.0\n\n\n9\nJon\nJamaican Grill\nFood Quality\n7.0\n\n\n10\nJon\nJamaican Grill\nService\n8.0\n\n\n11\nJon\nKings\nFood Quality\n7.0\n\n\n12\nJon\nKings\nService\n7.0\n\n\n13\nKristian\nFuji\nFood Quality\n.\n\n\n14\nKristian\nFuji\nService\n.\n\n\n15\nKristian\nJamaican Grill\nFood Quality\n.\n\n\n16\nKristian\nJamaican Grill\nService\n.\n\n\n17\nKristian\nKings\nFood Quality\n.\n\n\n18\nKristian\nKings\nService\n.\n\n\n19\nMaria\nFuji\nFood Quality\n8.0\n\n\n20\nMaria\nFuji\nService\n7.0\n\n\n21\nMaria\nJamaican Grill\nFood Quality\n7.0\n\n\n22\nMaria\nJamaican Grill\nService\n7.0\n\n\n23\nMaria\nKings\nFood Quality\n6.0\n\n\n24\nMaria\nKings\nService\n7.0\n\n\n25\nVince\nFuji\nFood Quality\n9.0\n\n\n26\nVince\nFuji\nService\n6.0\n\n\n27\nVince\nJamaican Grill\nFood Quality\n8.0\n\n\n28\nVince\nJamaican Grill\nService\n6.5\n\n\n29\nVince\nKings\nFood Quality\n7.0\n\n\n30\nVince\nKings\nService\n8.0",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#proc-transpose",
+    "href": "chapters/09-reshape-do-loops.html#proc-transpose",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.6 PROC TRANSPOSE",
+    "text": "9.6 PROC TRANSPOSE\nPROC TRANSPOSE DATA=input-table &lt;OUT=output-table&gt;;    &lt;BY col-name(s);&gt;    &lt;ID col-name;&gt;    &lt;VAR col-name(s);&gt;RUN;\n\nBY: the columns that stay the same (one group per row)\nID: the column whose values become the new column names\nVAR: the column(s) whose values get moved",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#proc-transpose-long-to-wide",
+    "href": "chapters/09-reshape-do-loops.html#proc-transpose-long-to-wide",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.7 PROC TRANSPOSE: long to wide",
+    "text": "9.7 PROC TRANSPOSE: long to wide\nproc transpose data=food_surv_sort\n    out=wide_transpose(drop=_NAME_)drop=_NAME_ removes the column SAS adds with the old column name;\n    by Student Restaurant;\n    id Category;values of Category become the column names\n    var Score;\nrun;\n\nproc transpose data=food_surv_sort\n    out=wide_transpose(drop=_NAME_);\n    by Student Restaurant;\n    id Category;\n    var Score;\nrun;\n\nproc print data=wide_transpose;\nrun;\n\n\n\nThe Print Procedure\n\n\n\n\nObs\nStudent\nRestaurant\nFood Quality\nService\n\n\n\n\n1\nAbi\nFuji\n10\n9\n\n\n2\nAbi\nJamaican Grill\n8\n9\n\n\n3\nAbi\nKings\n9\n9\n\n\n4\nJon\nFuji\n8\n6\n\n\n5\nJon\nJamaican Grill\n7\n8\n\n\n6\nJon\nKings\n7\n7\n\n\n7\nKristian\nFuji\n.\n.\n\n\n8\nKristian\nJamaican Grill\n.\n.\n\n\n9\nKristian\nKings\n.\n.\n\n\n10\nMaria\nFuji\n8\n7\n\n\n11\nMaria\nJamaican Grill\n7\n7\n\n\n12\nMaria\nKings\n6\n7\n\n\n13\nVince\nFuji\n9\n6\n\n\n14\nVince\nJamaican Grill\n8\n6.5\n\n\n15\nVince\nKings\n7\n8\n\n\n\n\n\n\n\n\nFood Quality has a space, so SAS names the column Food Quality with a label. To use it in code, type it as a name literal: \"Food Quality\"n.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#proc-transpose-wide-to-long",
+    "href": "chapters/09-reshape-do-loops.html#proc-transpose-wide-to-long",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.8 PROC TRANSPOSE: wide to long",
+    "text": "9.8 PROC TRANSPOSE: wide to long\nproc transpose data=wide_food_survey\n    out=long_transpose(rename=(_NAME_=Category COL1=Score))SAS calls the new columns _NAME_ and COL1, so we rename them;\n    by Student Restaurant;\n    var FoodQuality Service;\nrun;\n\nproc transpose data=wide_food_survey\n    out=long_transpose(rename=(_NAME_=Category COL1=Score));\n    by Student Restaurant;\n    var FoodQuality Service;\nrun;\n\nproc print data=long_transpose;\nrun;\n\n\n\nThe Print Procedure\n\n\n\n\nObs\nStudent\nRestaurant\nCategory\nScore\n\n\n\n\n1\nAbi\nFuji\nFoodQuality\n10.0\n\n\n2\nAbi\nFuji\nService\n9.0\n\n\n3\nAbi\nJamaican Grill\nFoodQuality\n8.0\n\n\n4\nAbi\nJamaican Grill\nService\n9.0\n\n\n5\nAbi\nKings\nFoodQuality\n9.0\n\n\n6\nAbi\nKings\nService\n9.0\n\n\n7\nJon\nFuji\nFoodQuality\n8.0\n\n\n8\nJon\nFuji\nService\n6.0\n\n\n9\nJon\nJamaican Grill\nFoodQuality\n7.0\n\n\n10\nJon\nJamaican Grill\nService\n8.0\n\n\n11\nJon\nKings\nFoodQuality\n7.0\n\n\n12\nJon\nKings\nService\n7.0\n\n\n13\nKristian\nFuji\nFoodQuality\n.\n\n\n14\nKristian\nFuji\nService\n.\n\n\n15\nKristian\nJamaican Grill\nFoodQuality\n.\n\n\n16\nKristian\nJamaican Grill\nService\n.\n\n\n17\nKristian\nKings\nFoodQuality\n.\n\n\n18\nKristian\nKings\nService\n.\n\n\n19\nMaria\nFuji\nFoodQuality\n8.0\n\n\n20\nMaria\nFuji\nService\n7.0\n\n\n21\nMaria\nJamaican Grill\nFoodQuality\n7.0\n\n\n22\nMaria\nJamaican Grill\nService\n7.0\n\n\n23\nMaria\nKings\nFoodQuality\n6.0\n\n\n24\nMaria\nKings\nService\n7.0\n\n\n25\nVince\nFuji\nFoodQuality\n9.0\n\n\n26\nVince\nFuji\nService\n6.0\n\n\n27\nVince\nJamaican Grill\nFoodQuality\n8.0\n\n\n28\nVince\nJamaican Grill\nService\n6.5\n\n\n29\nVince\nKings\nFoodQuality\n7.0\n\n\n30\nVince\nKings\nService\n8.0",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#iterative-do-loops",
+    "href": "chapters/09-reshape-do-loops.html#iterative-do-loops",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.9 Iterative DO loops",
+    "text": "9.9 Iterative DO loops\nSay we want the projected sales with 5% growth each year for the next 3 years.\n\ndata forecast;\n    set sashelp.shoes(rename=(Sales=ProjectedSales));\n    Year = 1;\n    ProjectedSales = ProjectedSales * 1.05;\n    output;\n    Year = 2;\n    ProjectedSales = ProjectedSales * 1.05;\n    output;\n    Year = 3;\n    ProjectedSales = ProjectedSales * 1.05;\n    output;\n    keep Region Product Year ProjectedSales;\nrun;\n\nproc print data=forecast (obs=12);\nrun;\n\n\n\nThe Print Procedure\n\n\n\n\nObs\nRegion\nProduct\nProjectedSales\nYear\n\n\n\n\n1\nAfrica\nBoot\n$31,249\n1\n\n\n2\nAfrica\nBoot\n$32,812\n2\n\n\n3\nAfrica\nBoot\n$34,452\n3\n\n\n4\nAfrica\nMen's Casual\n$70,604\n1\n\n\n5\nAfrica\nMen's Casual\n$74,134\n2\n\n\n6\nAfrica\nMen's Casual\n$77,841\n3\n\n\n7\nAfrica\nMen's Dress\n$80,633\n1\n\n\n8\nAfrica\nMen's Dress\n$84,664\n2\n\n\n9\nAfrica\nMen's Dress\n$88,897\n3\n\n\n10\nAfrica\nSandal\n$65,960\n1\n\n\n11\nAfrica\nSandal\n$69,258\n2\n\n\n12\nAfrica\nSandal\n$72,721\n3\n\n\n\n\n\n\n\n\nHow do we make this more efficient?",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#iterative-do-loop-syntax",
+    "href": "chapters/09-reshape-do-loops.html#iterative-do-loop-syntax",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.10 Iterative DO loop syntax",
+    "text": "9.10 Iterative DO loop syntax\ndo index-colthe column whose value controls the loop = start to stopthe first value and the last value\n    &lt;by increment&gt;;optional. How much to add each time. The default is 1.\n    repeat code\nend;\n\ndata forecast;\n    set sashelp.shoes(rename=(Sales=ProjectedSales));\n    do Year = 1 to 3;\n        ProjectedSales = ProjectedSales * 1.05;\n        output;\n    end;\n    keep Region Product Year ProjectedSales;\nrun;\n\nproc print data=forecast (obs=12);\nrun;\n\n\n\nThe Print Procedure\n\n\n\n\nObs\nRegion\nProduct\nProjectedSales\nYear\n\n\n\n\n1\nAfrica\nBoot\n$31,249\n1\n\n\n2\nAfrica\nBoot\n$32,812\n2\n\n\n3\nAfrica\nBoot\n$34,452\n3\n\n\n4\nAfrica\nMen's Casual\n$70,604\n1\n\n\n5\nAfrica\nMen's Casual\n$74,134\n2\n\n\n6\nAfrica\nMen's Casual\n$77,841\n3\n\n\n7\nAfrica\nMen's Dress\n$80,633\n1\n\n\n8\nAfrica\nMen's Dress\n$84,664\n2\n\n\n9\nAfrica\nMen's Dress\n$88,897\n3\n\n\n10\nAfrica\nSandal\n$65,960\n1\n\n\n11\nAfrica\nSandal\n$69,258\n2\n\n\n12\nAfrica\nSandal\n$72,721\n3\n\n\n\n\n\n\n\n\nSame output, and to forecast 10 years we only change 3 to 10.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#exercise",
+    "href": "chapters/09-reshape-do-loops.html#exercise",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.11 Exercise",
+    "text": "9.11 Exercise\n\nRun this code and look at the output.\nChange the line after the DO statement to Savings = Savings + Amount*2; What happens?\n\n\n\n\n\ndata YearSaving;\n    Amount = 200;\n    do Month = 1 to 12 by 2;\n        Savings + Amount*2;\n        output;\n    end;\n    format Savings 12.2;\nrun;\n\nproc print data=YearSaving;\nrun;\n\n\n\nThe Print Procedure\n\n\n\n\nObs\nAmount\nMonth\nSavings\n\n\n\n\n1\n200\n1\n400.00\n\n\n2\n200\n3\n800.00\n\n\n3\n200\n5\n1200.00\n\n\n4\n200\n7\n1600.00\n\n\n5\n200\n9\n2000.00\n\n\n6\n200\n11\n2400.00\n\n\n\n\n\n\n\n\nSavings + Amount*2; is a sum statement. It keeps (retains) Savings from one loop to the next and adds to it, so Savings grows: 400, 800, 1,200, and so on. It also treats a missing Savings as 0 at the start.\nSavings = Savings + Amount*2; is a normal assignment. Savings starts as missing, and missing + anything is missing, so every value of Savings is missing.\n\ndata YearSaving2;\n    Amount = 200;\n    do Month = 1 to 12 by 2;\n        Savings = Savings + Amount*2;\n        output;\n    end;\n    format Savings 12.2;\nrun;\n\nproc print data=YearSaving2;\nrun;\n\n\n\nThe Print Procedure\n\n\n\n\nObs\nAmount\nMonth\nSavings\n\n\n\n\n1\n200\n1\n.\n\n\n2\n200\n3\n.\n\n\n3\n200\n5\n.\n\n\n4\n200\n7\n.\n\n\n5\n200\n9\n.\n\n\n6\n200\n11\n.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#conditional-do-loops",
+    "href": "chapters/09-reshape-do-loops.html#conditional-do-loops",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.12 Conditional DO loops",
+    "text": "9.12 Conditional DO loops\nDO UNTIL (expression);    repeat codeEND;DO WHILE (expression);    repeat codeEND;\nThe condition decides when the loop stops.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#creating-a-table-in-the-code",
+    "href": "chapters/09-reshape-do-loops.html#creating-a-table-in-the-code",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.13 Creating a table in the code",
+    "text": "9.13 Creating a table in the code\nDATALINES lets us type data right into a DATA step. $ after Name means it is a character column.\n\ndata savings;\n    input Name $ Amount;\n    datalines;\nElphaba 250\nGlinda 300\nFiyero 275\nBoq 350\n;\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#do-until-example",
+    "href": "chapters/09-reshape-do-loops.html#do-until-example",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.14 DO UNTIL: example",
+    "text": "9.14 DO UNTIL: example\nMonthly growth for a savings account with a 2% annual rate. It stops when savings is more than $3,000.\n\ndata savings3k;\n    set savings;\n    Month = 0;\n    Savings = 0;\n    do until (Savings &gt; 3000);\n        Month + 1;\n        Savings + Amount;\n        Savings + (Savings * 0.02/12);\n        output;\n    end;\n    format Savings comma12.2;\nrun;\n\nproc print data=savings3k;\nrun;\n\n\n\nThe Print Procedure\n\n\n\n\nObs\nName\nAmount\nMonth\nSavings\n\n\n\n\n1\nElphaba\n250\n1\n250.42\n\n\n2\nElphaba\n250\n2\n501.25\n\n\n3\nElphaba\n250\n3\n752.50\n\n\n4\nElphaba\n250\n4\n1,004.17\n\n\n5\nElphaba\n250\n5\n1,256.26\n\n\n6\nElphaba\n250\n6\n1,508.77\n\n\n7\nElphaba\n250\n7\n1,761.71\n\n\n8\nElphaba\n250\n8\n2,015.06\n\n\n9\nElphaba\n250\n9\n2,268.83\n\n\n10\nElphaba\n250\n10\n2,523.03\n\n\n11\nElphaba\n250\n11\n2,777.65\n\n\n12\nElphaba\n250\n12\n3,032.70\n\n\n13\nGlinda\n300\n1\n300.50\n\n\n14\nGlinda\n300\n2\n601.50\n\n\n15\nGlinda\n300\n3\n903.00\n\n\n16\nGlinda\n300\n4\n1,205.01\n\n\n17\nGlinda\n300\n5\n1,507.52\n\n\n18\nGlinda\n300\n6\n1,810.53\n\n\n19\nGlinda\n300\n7\n2,114.05\n\n\n20\nGlinda\n300\n8\n2,418.07\n\n\n21\nGlinda\n300\n9\n2,722.60\n\n\n22\nGlinda\n300\n10\n3,027.64\n\n\n23\nFiyero\n275\n1\n275.46\n\n\n24\nFiyero\n275\n2\n551.38\n\n\n25\nFiyero\n275\n3\n827.75\n\n\n26\nFiyero\n275\n4\n1,104.59\n\n\n27\nFiyero\n275\n5\n1,381.89\n\n\n28\nFiyero\n275\n6\n1,659.65\n\n\n29\nFiyero\n275\n7\n1,937.88\n\n\n30\nFiyero\n275\n8\n2,216.56\n\n\n31\nFiyero\n275\n9\n2,495.72\n\n\n32\nFiyero\n275\n10\n2,775.33\n\n\n33\nFiyero\n275\n11\n3,055.42\n\n\n34\nBoq\n350\n1\n350.58\n\n\n35\nBoq\n350\n2\n701.75\n\n\n36\nBoq\n350\n3\n1,053.50\n\n\n37\nBoq\n350\n4\n1,405.84\n\n\n38\nBoq\n350\n5\n1,758.77\n\n\n39\nBoq\n350\n6\n2,112.28\n\n\n40\nBoq\n350\n7\n2,466.39\n\n\n41\nBoq\n350\n8\n2,821.08\n\n\n42\nBoq\n350\n9\n3,176.37",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#do-until-vs-do-while",
+    "href": "chapters/09-reshape-do-loops.html#do-until-vs-do-while",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.15 DO UNTIL vs DO WHILE",
+    "text": "9.15 DO UNTIL vs DO WHILE\n\n\nDO UNTIL\n\nruns again and again until a condition is true\nchecks the condition at the bottom of the loop\n\n\n\n\nDO WHILE\n\nruns again and again while a condition is true\nchecks the condition at the top of the loop\n\n\n\n\nMost of the time, they give the same result. The difference is when the condition is checked.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-reshape-do-loops.html#exercise-1",
+    "href": "chapters/09-reshape-do-loops.html#exercise-1",
+    "title": "9  Reshaping Data and DO Loops",
+    "section": "9.16 Exercise",
+    "text": "9.16 Exercise\n\nRun the code below to make SAVINGS2. Each person already has some savings.\nRun the DO UNTIL code and print the table. Then run it again, but change the DO UNTIL to do while (Savings &lt;= 3000);. What is the difference?\n\n\ndata savings2;\n    input Name $ Amount Savings;\n    datalines;\nElphaba 250 1250\nGlinda 300 3600\nFiyero 275 2200\nBoq 350 1750\n;\nrun;\n\ndata ex2;\n    set savings2;\n    Month = 0;\n    do until (Savings &gt; 3000);\n        Month + 1;\n        Savings + Amount;\n        Savings + (Savings * 0.02/12);\n    end;\n    format Savings comma12.2;\nrun;\n\nproc print data=ex2;\nrun;\n\n\n\nThe Print Procedure\n\n\n\n\nObs\nName\nAmount\nSavings\nMonth\n\n\n\n\n1\nElphaba\n250\n3,026.36\n7\n\n\n2\nGlinda\n300\n3,906.50\n1\n\n\n3\nFiyero\n275\n3,038.77\n3\n\n\n4\nBoq\n350\n3,167.54\n4\n\n\n\n\n\n\n\n\n\n\n\n\ndata ex2_while;\n    set savings2;\n    Month = 0;\n    do while (Savings &lt;= 3000);\n        Month + 1;\n        Savings + Amount;\n        Savings + (Savings * 0.02/12);\n    end;\n    format Savings comma12.2;\nrun;\n\nproc print data=ex2_while;\nrun;\n\n\n\nThe Print Procedure\n\n\n\n\nObs\nName\nAmount\nSavings\nMonth\n\n\n\n\n1\nElphaba\n250\n3,026.36\n7\n\n\n2\nGlinda\n300\n3,600.00\n0\n\n\n3\nFiyero\n275\n3,038.77\n3\n\n\n4\nBoq\n350\n3,167.54\n4\n\n\n\n\n\n\n\n\nLook at Glinda. She starts with $3,600, which is already more than $3,000.\n\nDO UNTIL always runs once, because it checks at the bottom. Glinda gets one month: Month = 1 and savings of $3,906.50.\nDO WHILE only runs if the condition is true, because it checks at the top. Savings &lt;= 3000 is false for Glinda, so the loop never runs: Month = 0 and savings stays $3,600.\n\nEveryone else starts below $3,000, so both loops give the same result for them.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reshaping Data and DO Loops</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html",
+    "href": "chapters/10-statistical-tests.html",
+    "title": "10  Statistical Tests in SAS",
+    "section": "",
+    "text": "10.1 Agenda",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#agenda",
+    "href": "chapters/10-statistical-tests.html#agenda",
+    "title": "10  Statistical Tests in SAS",
+    "section": "",
+    "text": "T-tests\nANOVA\nCorrelation\nChi-square test\nNon-parametric tests",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#t-test",
+    "href": "chapters/10-statistical-tests.html#t-test",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.2 T-test",
+    "text": "10.2 T-test\nA t-test compares the means of one numeric variable across two groups. It checks whether the difference in the sample means is statistically significant, assuming the population means are equal under the null hypothesis.\n\n\nAssumptions\n\nnumeric (continuous) dependent variable\nindependent observations\nthe numeric variable is normally distributed in each group\nequal variances between groups (for the standard t-test)\n\n\nTypes of t-tests\n\nIndependent samples: H0: the group means are equal. HA: the group means are not equal.\nPaired: the same subjects measured twice. H0: the mean difference is 0.\nOne-sample: H0: the mean equals a set value.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#running-a-t-test-cleaning-the-data",
+    "href": "chapters/10-statistical-tests.html#running-a-t-test-cleaning-the-data",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.3 Running a t-test: cleaning the data",
+    "text": "10.3 Running a t-test: cleaning the data\nWe will use a mock outplanting dataset (plant heights over time). Upload mock_outplanting_data.csv to your home folder.\nproc import datafile=\"~/mock_outplanting_data.csv\" dbms=csv\n    out=ma505.outplant replace;\n    guessingrows=300;GUESSINGROWS tells SAS how many rows to scan to decide each column's type when importing a text file\nrun;\n\nlibname ma505 \"~\";    /* skip if your autoexec does this */\n\nproc import datafile=\"~/mock_outplanting_data.csv\" dbms=csv\n    out=ma505.outplant replace;\n    guessingrows=300;\nrun;\n\n/* find the unique values of species */\nproc freq data=ma505.outplant;\n    tables Species Date;\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#recode-and-clean",
+    "href": "chapters/10-statistical-tests.html#recode-and-clean",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.4 Recode and clean",
+    "text": "10.4 Recode and clean\nThe species names are typed in different ways, so we fix them.\ndata pandanus_clean;\n    set ma505.outplant;\n    where Species like \"Pan%\";% matches any number of characters. LIKE is for pattern matching.\n    Species = \"Pandanus tectorius\";\nrun;\n\ndata pandanus_clean;\n    set ma505.outplant;\n    where Species like \"Pan%\";\n    Species = \"Pandanus tectorius\";\nrun;\n\ndata premna_clean;\n    set ma505.outplant;\n    where Species like \"Pre%\";\n    Species = \"Premna serratifolia\";\nrun;\n\ndata ixora_clean;\n    set ma505.outplant;\n    where Species like \"Ix%\";\n    Species = \"Ixora triantha\";\nrun;\n\n/* stack them back together */\ndata ma505.outplant_clean;\n    set pandanus_clean premna_clean ixora_clean;\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#visualize-first",
+    "href": "chapters/10-statistical-tests.html#visualize-first",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.5 Visualize first",
+    "text": "10.5 Visualize first\nWhat we want: a t-test of the heights on the second date (September 2021). First, let’s look at the distribution of height for each species.\n\ndata second_date;\n    set ma505.outplant_clean;\n    where Date = \"01SEP21\"d;\nrun;\n\n/* normality diagnostics */\nproc sgplot data=second_date;\n    histogram Height / binwidth=2 fillattrs=(color=white);\n    density Height / type=kernel group=Species transparency=0.4;\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#running-a-two-sample-t-test",
+    "href": "chapters/10-statistical-tests.html#running-a-two-sample-t-test",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.6 Running a two-sample t-test",
+    "text": "10.6 Running a two-sample t-test\nHypotheses:\n\nH0: The group means (Ixora and Pandanus heights) are equal.\nHA: The group means (Ixora and Pandanus heights) are not equal.\n\nproc ttest data=second_date;\n    class Species;the two groups\n    var Height;the numeric variable we compare\n    where Species ne \"Premna serratifolia\";a t-test needs exactly 2 groups\nrun;\n\nproc ttest data=second_date;\n    class Species;\n    var Height;\n    where Species ne \"Premna serratifolia\";\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#reading-the-t-test-output",
+    "href": "chapters/10-statistical-tests.html#reading-the-t-test-output",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.7 Reading the t-test output",
+    "text": "10.7 Reading the t-test output\nPROC TTEST gives us:\n\nStatistics: the N, mean, standard deviation, min, and max for each group, and the difference\nConfidence Limits: the confidence interval for each mean and for the difference\nT-Tests: the t value and p-value, two ways (Pooled assumes equal variances, Satterthwaite does not)\nEquality of Variances: tests whether the two groups have equal variances\n\n\nStart with Equality of Variances. If its p-value is small (&lt; 0.05), we reject that the variances are equal, so we trust the Satterthwaite row. Otherwise we use the Pooled row.\nThen, if that p-value is &lt; 0.05, we reject H0: the mean heights are not equal.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#paired-t-test",
+    "href": "chapters/10-statistical-tests.html#paired-t-test",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.8 Paired t-test",
+    "text": "10.8 Paired t-test\nWhen the same subjects are measured twice (like before and after), we test the difference with a PAIRED statement.\nPROC TTEST DATA=input-table;    PAIRED col1*col2;RUN;\nThe data needs one row per subject, with both measurements as columns. H0: the mean difference is 0.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#anova",
+    "href": "chapters/10-statistical-tests.html#anova",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.9 ANOVA",
+    "text": "10.9 ANOVA\nANOVA compares means across three or more groups. It tests whether the variability between group means is bigger than we’d expect by chance under the null hypothesis.\n\n\nAssumptions\n\nnumeric (continuous) dependent variable\ncategorical independent variable with 3+ groups\nindependent observations\nnormally distributed within each group\nequal variances across groups\n\n\nOne-way ANOVA\n\nH0: all group means are equal.\nHA: at least one group mean is different.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#running-anova",
+    "href": "chapters/10-statistical-tests.html#running-anova",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.10 Running ANOVA",
+    "text": "10.10 Running ANOVA\nHypotheses: H0: the mean heights of Ixora, Pandanus, and Premna are equal. HA: at least one is different.\nproc anova data=second_date;\n    class Species;the categorical independent variable\n    model Height = Species;dependent = independent\n    means Species / tukey;optional: a post-hoc test (Tukey) to see which groups differ\nrun;\n\nproc anova data=second_date;\n    class Species;\n    model Height = Species;\n    means Species / tukey;\nrun;\n\nLook at the overall ANOVA table. If Pr &gt; F is &lt; 0.05, we reject H0: at least one species has a different mean height. The Tukey results then show which pairs of species are different.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#correlation",
+    "href": "chapters/10-statistical-tests.html#correlation",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.11 Correlation",
+    "text": "10.11 Correlation\nCorrelation measures how strongly two numeric variables move together, from -1 to 1.\n\nclose to 1: as one goes up, the other goes up\nclose to -1: as one goes up, the other goes down\nclose to 0: no linear relationship\n\nPROC CORR gives the Pearson correlation and a p-value for H0: the correlation is 0.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#visualize-before-a-correlation-test",
+    "href": "chapters/10-statistical-tests.html#visualize-before-a-correlation-test",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.12 Visualize before a correlation test",
+    "text": "10.12 Visualize before a correlation test\nWe want to see the relationship between weight and cholesterol in sashelp.heart.\n\nproc sgplot data=sashelp.heart;\n    scatter x=Weight y=Cholesterol;\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#running-correlation-with-proc-corr",
+    "href": "chapters/10-statistical-tests.html#running-correlation-with-proc-corr",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.13 Running correlation with PROC CORR",
+    "text": "10.13 Running correlation with PROC CORR\n\nproc corr data=sashelp.heart;\n    var Weight Cholesterol;\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#correlation-with-more-variables",
+    "href": "chapters/10-statistical-tests.html#correlation-with-more-variables",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.14 Correlation with more variables",
+    "text": "10.14 Correlation with more variables\nproc corr data=sashelp.heart;\n    var Weight Cholesterol;\n    with Height;correlates each VAR column with Height: corr(Weight, Height) and corr(Cholesterol, Height)\nrun;\n\nproc corr data=sashelp.heart;\n    var Weight Cholesterol;\n    with Height;\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#correlation-by-group",
+    "href": "chapters/10-statistical-tests.html#correlation-by-group",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.15 Correlation by group",
+    "text": "10.15 Correlation by group\nIs there a correlation between weight and cholesterol for each sex? First we look, then we test with BY.\n\nproc sgpanel data=sashelp.heart;\n    panelby Sex;\n    scatter x=Weight y=Cholesterol;\nrun;\n\nproc sort data=sashelp.heart out=heart_sort;\n    by Sex;\nrun;\n\nproc corr data=heart_sort;\n    by Sex;\n    var Weight Cholesterol;\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#chi-square-test",
+    "href": "chapters/10-statistical-tests.html#chi-square-test",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.16 Chi-square test",
+    "text": "10.16 Chi-square test\nA chi-square test looks at the relationship between categorical variables. It checks whether the counts in a table are different from the counts we’d expect if the variables were independent.\n\n\nAssumptions\n\ncategorical data\nindependent observations (no one counted twice)\nexpected count in each cell should be &gt; 5 (use Fisher’s test if not)\n\n\nTest of independence: H0: the two variables are independent (not related). HA: they are related.\nGoodness of fit: H0: the variable fits the expected distribution. HA: it does not.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#running-the-chi-square-test",
+    "href": "chapters/10-statistical-tests.html#running-the-chi-square-test",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.17 Running the chi-square test",
+    "text": "10.17 Running the chi-square test\nHypotheses: H0: Origin and Type are independent. HA: they are related.\nproc freq data=sashelp.cars;\n    tables Origin*Type / chisqrun a chi-square test. With 2 variables it is a test of independence. With 1 variable it is a goodness of fit test.\n        expected;also show the expected counts\nrun;\n\nproc freq data=sashelp.cars;\n    tables Origin*Type / chisq expected;\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#chi-square-without-hybrids",
+    "href": "chapters/10-statistical-tests.html#chi-square-without-hybrids",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.18 Chi-square without hybrids",
+    "text": "10.18 Chi-square without hybrids\nThere are only 3 hybrids, so their expected counts are tiny. Let’s leave them out and add a plot.\n\nproc freq data=sashelp.cars;\n    tables Origin*Type / chisq expected\n        plots=freqplot(twoway=grouphorizontal);\n    where Type ne \"Hybrid\";\nrun;\n\nThe chi-square p-value is 0.0002, which is &lt; 0.05. We reject H0: Origin and Type are related.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#non-parametric-tests",
+    "href": "chapters/10-statistical-tests.html#non-parametric-tests",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.19 Non-parametric tests",
+    "text": "10.19 Non-parametric tests\nWe use non-parametric tests when:\n\nthe data does not meet the assumptions of normality or equal variances\nthe data is ordinal, ranked, or not on an interval/ratio scale\n\nThey don’t need the data to follow any particular distribution.\n\n\n\n\n\n\n\n\nParametric test\nNon-parametric version\nSAS\n\n\n\n\nChi-square\nFisher’s exact test\nPROC FREQ with fisher\n\n\nTwo-sample t-test\nMann-Whitney U (Wilcoxon rank-sum)\nPROC NPAR1WAY with wilcoxon\n\n\nOne-way ANOVA\nKruskal-Wallis\nPROC NPAR1WAY with wilcoxon (3+ groups)",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#fishers-exact-test",
+    "href": "chapters/10-statistical-tests.html#fishers-exact-test",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.20 Fisher’s exact test",
+    "text": "10.20 Fisher’s exact test\nFor small samples, where expected counts are &lt; 5. Here we only use the first 50 cars.\nHypotheses: H0: Origin and Type are independent. HA: they are related.\n\nproc freq data=sashelp.cars (obs=50);\n    tables Origin*Type / fisher;\nrun;\n\nSAS warns that 83% of the cells have expected counts less than 5, so the chi-square test is not valid here. We use Fisher’s Exact Test instead: Pr &lt;= P = 0.2588, which is &gt; 0.05, so we do not reject H0.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#mann-whitney-u-test-wilcoxon-rank-sum",
+    "href": "chapters/10-statistical-tests.html#mann-whitney-u-test-wilcoxon-rank-sum",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.21 Mann-Whitney U test (Wilcoxon rank-sum)",
+    "text": "10.21 Mann-Whitney U test (Wilcoxon rank-sum)\nTests whether two independent groups come from the same distribution. It is the non-parametric version of a two-sample t-test.\n\nH0: the two groups have the same distribution (the medians are equal).\nHA: the distributions are different (the medians are not equal).\n\n\nproc npar1way data=second_date wilcoxon;\n    class Species;\n    var Height;\n    where Species ne \"Premna serratifolia\";\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#kruskal-wallis-test",
+    "href": "chapters/10-statistical-tests.html#kruskal-wallis-test",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.22 Kruskal-Wallis test",
+    "text": "10.22 Kruskal-Wallis test\nThe non-parametric version of one-way ANOVA. It compares more than two groups.\n\nH0: all groups have the same distribution (the medians are equal).\nHA: at least one group has a different distribution.\n\nWith 3 or more groups, wilcoxon gives the Kruskal-Wallis test.\n\nproc npar1way data=second_date wilcoxon;\n    class Species;\n    var Height;\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-statistical-tests.html#converting-between-character-and-numeric",
+    "href": "chapters/10-statistical-tests.html#converting-between-character-and-numeric",
+    "title": "10  Statistical Tests in SAS",
+    "section": "10.23 Converting between character and numeric",
+    "text": "10.23 Converting between character and numeric\nSometimes a number is stored as text (or the other way around). Use put() and input().\n\ndata class_char;\n    set sashelp.class;\n    /* put() converts a numeric to character */\n    AgeChar = put(Age, 8.);\nrun;\n\ndata class_num;\n    set class_char;\n    /* input() converts a character to numeric */\n    AgeNum = input(AgeChar, 8.);\nrun;\n\nproc print data=class_num (obs=5);\nrun;",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Statistical Tests in SAS</span>"
     ]
   }
 ]

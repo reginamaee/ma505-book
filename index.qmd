@@ -16,3 +16,5 @@ All code runs in **SAS OnDemand for Academics**, a free version of SAS Studio th
 - [More Plots: SGPLOT, SGPANEL, and Exporting](slides/06-sgplot-sgpanel.html)
 - [Inside the DATA Step: the PDV](slides/07-pdv.html)
 - [BY Groups and Merging](slides/08-by-groups-merging.html)
+- [Reshaping Data and DO Loops](slides/09-reshape-do-loops.html)
+- [Statistical Tests in SAS](slides/10-statistical-tests.html)
