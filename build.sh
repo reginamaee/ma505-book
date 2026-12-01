@@ -12,6 +12,7 @@
 #                                     (CSS, copy-code.html, _quarto.yml) or adding a chapter, run ./build.sh
 set -euo pipefail
 cd "$(dirname "$0")"
+command -v quarto >/dev/null || { echo "Quarto is not installed (or not on your PATH). Install it from quarto.org, open a new Terminal, and try again."; exit 1; }
 
 render_slides() {   # $1 = notebook, $2 = output folder
   local nb="$1" out="$2" name tmp

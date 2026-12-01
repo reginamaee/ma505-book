@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>10&nbsp; Statistical Tests in SAS – Introduction to SAS</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -33,15 +39,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="../chapters/09-reshape-do-loops.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ea07c801963e0f738b5ea27386c64fa2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-30ecddaf4f2243864fdbba4c17cb021b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -77,17 +83,17 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../annotations.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/10-statistical-tests.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Statistical Tests in SAS</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/10-statistical-tests.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Statistical Tests in SAS</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -98,7 +104,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Introduction to SAS</a> 
@@ -183,7 +189,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -209,12 +215,15 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#fishers-exact-test" id="toc-fishers-exact-test" class="nav-link" data-scroll-target="#fishers-exact-test"><span class="header-section-number">10.20</span> Fisher’s exact test</a></li>
   <li><a href="#mann-whitney-u-test-wilcoxon-rank-sum" id="toc-mann-whitney-u-test-wilcoxon-rank-sum" class="nav-link" data-scroll-target="#mann-whitney-u-test-wilcoxon-rank-sum"><span class="header-section-number">10.21</span> Mann-Whitney U test (Wilcoxon rank-sum)</a></li>
   <li><a href="#kruskal-wallis-test" id="toc-kruskal-wallis-test" class="nav-link" data-scroll-target="#kruskal-wallis-test"><span class="header-section-number">10.22</span> Kruskal-Wallis test</a></li>
-  <li><a href="#converting-between-character-and-numeric" id="toc-converting-between-character-and-numeric" class="nav-link" data-scroll-target="#converting-between-character-and-numeric"><span class="header-section-number">10.23</span> Converting between character and numeric</a></li>
+  <li><a href="#converting-between-character-and-numeric" id="toc-converting-between-character-and-numeric" class="nav-link" data-scroll-target="#converting-between-character-and-numeric"><span class="header-section-number">10.23</span> Converting between character and numeric</a>
+  <ul class="collapse">
+  <li><a href="#choosing-a-test" id="toc-choosing-a-test" class="nav-link" data-scroll-target="#choosing-a-test"><span class="header-section-number">10.23.1</span> Choosing a test</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -245,6 +254,9 @@ ul.task-list li input[type="checkbox"] {
 <li>Chi-square test</li>
 <li>Non-parametric tests</li>
 </ol>
+<!-- notes10 -->
+<p>One idea ties all of these tests together. Every test has a null hypothesis, H0, which usually says “no difference” or “no relationship.” The test gives a p-value. If the p-value is below 0.05, we reject H0. If not, we don’t reject it.</p>
+<p>As you go, think about which test fits your own final project question.</p>
 </section>
 <section id="t-test" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="t-test"><span class="header-section-number">10.2</span> T-test</h2>
@@ -267,6 +279,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </div>
 </div>
+<!-- notes10 -->
+<p>A t-test checks whether the difference between two sample means is big enough that it’s unlikely to be just chance. In this chapter we focus on the independent samples t-test. SAS also handles the case where the two groups have unequal variances, which we will need.</p>
 </section>
 <section id="running-a-t-test-cleaning-the-data" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="running-a-t-test-cleaning-the-data"><span class="header-section-number">10.3</span> Running a t-test: cleaning the data</h2>
@@ -406,6 +420,10 @@ Percent</th>
 </div>
 </div>
 </div>
+<!-- notes10 -->
+<p>Outplanting is when plants grown in a nursery are planted out into the field, and researchers track how they grow. This file has plant heights for three native species, measured on two dates (April 1, 2020 and September 1, 2021), with 150 plants each time.</p>
+<p>The file has 300 rows, so <code>guessingrows=300;</code> makes SAS look at all of them before deciding each column’s type and length.</p>
+<p>Look at the <code>Species</code> table. There should be 3 species, but there are 9 spellings, like “Pandanus.tectorius”, “Pandaus tectorius”, and “Prenna serratifolia”. This happens all the time when data is typed by hand. If we ran a test now, SAS would treat each spelling as a different group, so we clean it first.</p>
 </section>
 <section id="recode-and-clean" class="level2" data-number="10.4">
 <h2 data-number="10.4" class="anchored" data-anchor-id="recode-and-clean"><span class="header-section-number">10.4</span> Recode and clean</h2>
@@ -439,6 +457,9 @@ data ma505.outplant_clean;
     set pandanus_clean premna_clean ixora_clean;
 run;</code></pre>
 </div>
+<!-- notes10 -->
+<p><code>LIKE</code> does pattern matching, and <code>%</code> means “any number of any characters.” So <code>"Pan%"</code> matches anything that starts with P-a-n, including the typo, and <code>"Pre%"</code> catches all five Premna spellings. <code>LIKE</code> is case-sensitive, so <code>"pan%"</code> wouldn’t match. That’s fine here, because every spelling starts with a capital letter.</p>
+<p>Check your log: <code>ma505.outplant_clean</code> should have 300 rows. If you get fewer, some spelling didn’t match a pattern. A <code>PROC FREQ</code> on <code>Species</code> should now show exactly 3 species, with 100 rows each.</p>
 </section>
 <section id="visualize-first" class="level2" data-number="10.5">
 <h2 data-number="10.5" class="anchored" data-anchor-id="visualize-first"><span class="header-section-number">10.5</span> Visualize first</h2>
@@ -462,6 +483,10 @@ run;</code></pre>
 </div>
 </div>
 </div>
+<!-- notes10 -->
+<p><code>second_date</code> has 150 plants, 50 per species.</p>
+<p>Each curve looks roughly bell-shaped, so normality seems reasonable. But the spreads are very different: Ixora (green) is tall and narrow, around 27, while Pandanus (blue) is spread out from about 30 to 200. That’s a hint the equal-variance assumption might not hold.</p>
+<p>Also notice the little bump below zero on Ixora’s curve.</p>
 </section>
 <section id="running-a-two-sample-t-test" class="level2" data-number="10.6">
 <h2 data-number="10.6" class="anchored" data-anchor-id="running-a-two-sample-t-test"><span class="header-section-number">10.6</span> Running a two-sample t-test</h2>
@@ -671,6 +696,9 @@ run;</code></pre>
 </div>
 </div>
 </div>
+<!-- notes10 -->
+<p>Ixora has 50 plants with a mean height of about 29.8 (standard deviation 12.8). Pandanus has 50 plants with a mean of about 112.2 (standard deviation 37.4). So Pandanus is about 82 units taller on average, and its spread is almost three times bigger.</p>
+<p>Look at Ixora’s minimum: −11.23. A plant can’t be negative units tall. This is mock data, but in a real dataset that would be a data entry error to investigate before running any test. It’s also the lowest point on Ixora’s Q-Q plot, well below the line. Always look at your minimums and maximums.</p>
 </section>
 <section id="reading-the-t-test-output" class="level2" data-number="10.7">
 <h2 data-number="10.7" class="anchored" data-anchor-id="reading-the-t-test-output"><span class="header-section-number">10.7</span> Reading the t-test output</h2>
@@ -685,12 +713,25 @@ run;</code></pre>
 <p>Start with <strong>Equality of Variances</strong>. If its p-value is small (&lt; 0.05), we reject that the variances are equal, so we <strong>trust the Satterthwaite</strong> row. Otherwise we use the Pooled row.</p>
 <p>Then, if that p-value is &lt; 0.05, we reject H0: the mean heights are not equal.</p>
 </div>
+<!-- notes10 -->
+<p>Read the tables in this order:</p>
+<ol type="1">
+<li><strong>Equality of Variances</strong> (at the bottom). The Folded F test has p &lt; .0001, so the variances are not equal. That matches the plot.</li>
+<li>Because the variances differ, use the <strong>Satterthwaite</strong> row of the T-Tests table, not Pooled. Pooled assumes equal variances. If the variance test had a large p-value, we’d use Pooled.</li>
+<li>Satterthwaite: t = −14.75, with about 60 degrees of freedom, and p &lt; .0001. We reject H0. The mean heights are not equal.</li>
+<li><strong>Confidence Limits.</strong> The difference (Ixora minus Pandanus) is about −82.4, with a 95% confidence interval from about −93.6 to −71.2. The whole interval is below zero.</li>
+</ol>
+<p>The t value is negative only because SAS computed Ixora minus Pandanus, in alphabetical order. The sign tells you the direction. The size and the p-value tell you whether it’s significant.</p>
+<p>A write-up might say: “A two-sample t-test with unequal variances showed that mean height differed between Ixora and Pandanus, t = −14.75, p &lt; .0001. Pandanus was taller on average, by about 82 units.”</p>
 </section>
 <section id="paired-t-test" class="level2" data-number="10.8">
 <h2 data-number="10.8" class="anchored" data-anchor-id="paired-t-test"><span class="header-section-number">10.8</span> Paired t-test</h2>
 <p>When the <strong>same</strong> subjects are measured twice (like before and after), we test the difference with a <code>PAIRED</code> statement.</p>
 <div class="syntax-box"><b>PROC TTEST DATA</b>=<i>input-table</i>;<br>&nbsp;&nbsp;&nbsp;&nbsp;<b>PAIRED</b> <i>col1</i>*<i>col2</i>;<br><b>RUN;</b></div>
 <p>The data needs one row per subject, with both measurements as columns. H0: the mean difference is 0.</p>
+<!-- notes10 -->
+<p>When the same subjects are measured twice, the two measurements aren’t independent, so we test the difference within each subject.</p>
+<p>A paired t-test needs one row per subject, with both measurements as separate columns. That’s wide format. If your data is long, reshape it first with <code>PROC TRANSPOSE</code> or a DATA step.</p>
 </section>
 <section id="anova" class="level2" data-number="10.9">
 <h2 data-number="10.9" class="anchored" data-anchor-id="anova"><span class="header-section-number">10.9</span> ANOVA</h2>
@@ -713,6 +754,9 @@ run;</code></pre>
 </ul>
 </div>
 </div>
+<!-- notes10 -->
+<p>Why not just run three t-tests, one for each pair? Every test has a 5% chance of a false positive, and running several tests adds those chances up. ANOVA compares all the groups in one test.</p>
+<p>ANOVA compares how much the group means vary from each other to how much individuals vary within each group. It tells us that at least one group is different, but not which one. For that, we need a follow-up test.</p>
 </section>
 <section id="running-anova" class="level2" data-number="10.10">
 <h2 data-number="10.10" class="anchored" data-anchor-id="running-anova"><span class="header-section-number">10.10</span> Running ANOVA</h2>
@@ -909,6 +953,18 @@ run;</code></pre>
 </div>
 </div>
 <p>Look at the overall ANOVA table. If <strong>Pr &gt; F</strong> is &lt; 0.05, we reject H0: at least one species has a different mean height. The Tukey results then show <strong>which</strong> pairs of species are different.</p>
+<!-- notes10 -->
+<p><code>model Height = Species;</code> reads as “height depends on species.” <code>means Species / tukey;</code> asks for the Tukey follow-up test.</p>
+<p>Reading the output:</p>
+<ul>
+<li><strong>Class Level Information:</strong> 3 species, and all 150 observations were used.</li>
+<li><strong>ANOVA table:</strong> F = 170.12, with Pr &gt; F &lt; .0001, so we reject H0. At least one species has a different mean height.</li>
+<li><strong>R-Square</strong> is about 0.70, so about 70% of the variation in height is explained by species.</li>
+<li><strong>Tukey:</strong> Premna (129.66), Pandanus (112.15), and Ixora (29.76) each have their own bar, so all three are significantly different from each other. The Minimum Significant Difference is 13.7. Premna minus Pandanus is about 17.5, which is more than 13.7.</li>
+<li><strong>Box plot:</strong> Ixora sits far below the other two, and you can see its outliers, including the negative height near −11.</li>
+</ul>
+<p><code>PROC ANOVA</code> is designed for balanced data, meaning the same number of observations in each group, like our 50, 50, and 50. If your groups have different sizes, use <code>PROC GLM</code> instead. The code looks almost the same.</p>
+<p>The variances aren’t equal here. With equal group sizes, ANOVA holds up reasonably well to that, but in a real analysis you’d mention it. The Kruskal-Wallis test, later in this chapter, doesn’t need those assumptions.</p>
 </section>
 <section id="correlation" class="level2" data-number="10.11">
 <h2 data-number="10.11" class="anchored" data-anchor-id="correlation"><span class="header-section-number">10.11</span> Correlation</h2>
@@ -919,6 +975,8 @@ run;</code></pre>
 <li>close to 0: no linear relationship</li>
 </ul>
 <p><code>PROC CORR</code> gives the <strong>Pearson</strong> correlation and a p-value for H0: the correlation is 0.</p>
+<!-- notes10 -->
+<p>Correlation measures a straight-line relationship. Two variables can be strongly related in a curved way and still have a correlation near 0. That’s one reason to always plot first.</p>
 </section>
 <section id="visualize-before-a-correlation-test" class="level2" data-number="10.12">
 <h2 data-number="10.12" class="anchored" data-anchor-id="visualize-before-a-correlation-test"><span class="header-section-number">10.12</span> Visualize before a correlation test</h2>
@@ -935,6 +993,8 @@ run;</code></pre>
 </div>
 </div>
 </div>
+<!-- notes10 -->
+<p><code>sashelp.heart</code> has over 5,000 people from a heart study. The scatter plot is a big round cloud with no obvious tilt. If weight and cholesterol were strongly related, the cloud would tilt. So before running anything, our guess is a weak relationship, if any.</p>
 </section>
 <section id="running-correlation-with-proc-corr" class="level2" data-number="10.13">
 <h2 data-number="10.13" class="anchored" data-anchor-id="running-correlation-with-proc-corr"><span class="header-section-number">10.13</span> Running correlation with <code>PROC CORR</code></h2>
@@ -1066,6 +1126,10 @@ Number of Observations</th>
 </div>
 </div>
 </div>
+<!-- notes10 -->
+<p><code>Weight</code> has 5,203 values and <code>Cholesterol</code> has 5,057, so some people are missing a cholesterol value. The correlation uses the 5,051 people who have both.</p>
+<p>The diagonal is 1, because every variable is perfectly correlated with itself. The number we care about is Weight with Cholesterol: r = 0.07243, with p &lt; .0001.</p>
+<p>The p-value is tiny, so we reject H0. But r = 0.07 is very close to 0, which is a very weak relationship. It’s significant only because the sample is huge. That’s the difference between <strong>statistical</strong> significance and <strong>practical</strong> significance. The p-value tells you whether a relationship exists. r tells you how strong it is. Always report both.</p>
 </section>
 <section id="correlation-with-more-variables" class="level2" data-number="10.14">
 <h2 data-number="10.14" class="anchored" data-anchor-id="correlation-with-more-variables"><span class="header-section-number">10.14</span> Correlation with more variables</h2>
@@ -1190,6 +1254,9 @@ Number of Observations</th>
 </div>
 </div>
 </div>
+<!-- notes10 -->
+<p>Weight with Height: r = 0.52, p &lt; .0001. That’s a moderate positive relationship, since taller people tend to weigh more. Cholesterol with Height: r = −0.08, p &lt; .0001, which is significant only because of the huge sample, and so weak it barely matters.</p>
+<p>Both have p &lt; .0001, but one relationship is meaningful and the other is basically nothing. We can’t judge a correlation by its p-value alone.</p>
 </section>
 <section id="correlation-by-group" class="level2" data-number="10.15">
 <h2 data-number="10.15" class="anchored" data-anchor-id="correlation-by-group"><span class="header-section-number">10.15</span> Correlation by group</h2>
@@ -1455,6 +1522,9 @@ Number of Observations</th>
 </div>
 </div>
 </div>
+<!-- notes10 -->
+<p><code>BY</code> in <code>PROC CORR</code> follows the same rule as always: sort first.</p>
+<p>The panels look similar, with round clouds and no clear trend. Females are shifted toward lower weights (a mean of about 141 pounds, versus about 167 for males). The correlations are r = 0.096 for females and r = 0.095 for males. Both are very weak and almost identical, so the relationship doesn’t change by sex.</p>
 </section>
 <section id="chi-square-test" class="level2" data-number="10.16">
 <h2 data-number="10.16" class="anchored" data-anchor-id="chi-square-test"><span class="header-section-number">10.16</span> Chi-square test</h2>
@@ -1472,6 +1542,8 @@ Number of Observations</th>
 <p><strong>Goodness of fit</strong>: H0: the variable fits the expected distribution. HA: it does not.</p>
 </div>
 </div>
+<!-- notes10 -->
+<p>The chi-square test compares the counts we actually see in a two-way table to the counts we’d expect if the two variables were completely unrelated. If they’re very different, the variables are probably related.</p>
 </section>
 <section id="running-the-chi-square-test" class="level2" data-number="10.17">
 <h2 data-number="10.17" class="anchored" data-anchor-id="running-the-chi-square-test"><span class="header-section-number">10.17</span> Running the chi-square test</h2>
@@ -2024,6 +2096,10 @@ Col Pct
 </div>
 </div>
 </div>
+<!-- notes10 -->
+<p><code>CHISQ</code> runs the test, and <code>EXPECTED</code> adds the expected count under each actual count.</p>
+<p>Look at a few cells. Europe, Sports: 23 actual, but only about 14 expected. USA, Truck: 16 actual, about 8 expected. Europe, Truck: 0 actual, about 7 expected.</p>
+<p>The test gives a chi-square of 35.67, with 10 degrees of freedom, and p &lt; .0001. But check the assumption first. There are only 3 hybrids, and their expected counts are about 1, way below 5. So we shouldn’t trust this result as is.</p>
 </section>
 <section id="chi-square-without-hybrids" class="level2" data-number="10.18">
 <h2 data-number="10.18" class="anchored" data-anchor-id="chi-square-without-hybrids"><span class="header-section-number">10.18</span> Chi-square without hybrids</h2>
@@ -2535,6 +2611,11 @@ Col Pct
 </div>
 </div>
 <p>The chi-square p-value is 0.0002, which is &lt; 0.05. We reject H0: <code>Origin</code> and <code>Type</code> are related.</p>
+<!-- notes10 -->
+<p>Without hybrids, there are 425 cars, and the smallest expected count is about 6.9 (Europe trucks), so the assumption is met.</p>
+<p>Chi-square = 30.30, with 8 degrees of freedom, and p = 0.0002. We reject H0: origin and type are related. The plot shows Europe’s extra sports cars and missing trucks, and the USA’s extra trucks.</p>
+<p>How strong is it? Cramer’s V is 0.19. Like r, it goes from 0 to 1, so this is a weak-to-moderate relationship.</p>
+<p>A write-up might say: “A chi-square test of independence showed that origin and type were related, chi-square = 30.30 with 8 degrees of freedom, p = 0.0002. Hybrids were excluded because their expected counts were below 5.” Always explain what you excluded and why.</p>
 </section>
 <section id="non-parametric-tests" class="level2" data-number="10.19">
 <h2 data-number="10.19" class="anchored" data-anchor-id="non-parametric-tests"><span class="header-section-number">10.19</span> Non-parametric tests</h2>
@@ -2575,6 +2656,9 @@ Col Pct
 </tr>
 </tbody>
 </table>
+<!-- notes10 -->
+<p>Non-parametric tests don’t assume the data follows any particular distribution. Many of them work on ranks instead of the raw values, which makes them less sensitive to outliers and skewed data. They also work for ordinal data, like ratings.</p>
+<p>The tradeoff: when the assumptions do hold, the regular tests are a bit more powerful. When they don’t, non-parametric tests are safer.</p>
 </section>
 <section id="fishers-exact-test" class="level2" data-number="10.20">
 <h2 data-number="10.20" class="anchored" data-anchor-id="fishers-exact-test"><span class="header-section-number">10.20</span> Fisher’s exact test</h2>
@@ -2982,6 +3066,10 @@ than 5. Chi-Square may not be a valid test.</th>
 </div>
 </div>
 <p>SAS warns that 83% of the cells have expected counts less than 5, so the chi-square test is not valid here. We use <strong>Fisher’s Exact Test</strong> instead: <strong>Pr &lt;= P</strong> = 0.2588, which is &gt; 0.05, so we do not reject H0.</p>
+<!-- notes10 -->
+<p>The first 50 cars aren’t a random sample. <code>sashelp.cars</code> is sorted by make, so 39 of the 50 are European. That’s fine for showing how the test works, but not for a real conclusion.</p>
+<p>SAS warns that 83% of the cells have expected counts less than 5, so we skip the chi-square row and look at Fisher’s Exact Test.</p>
+<p>Careful: <strong>“Table Probability (P)” is not the p-value.</strong> It’s 0.0020, the probability of this one exact table. The p-value is the next line, <strong>“Pr &lt;= P” = 0.2588</strong>. That’s above 0.05, so we do not reject H0. With only 50 cars, there isn’t enough information, which is the opposite of what we found with the full data.</p>
 </section>
 <section id="mann-whitney-u-test-wilcoxon-rank-sum" class="level2" data-number="10.21">
 <h2 data-number="10.21" class="anchored" data-anchor-id="mann-whitney-u-test-wilcoxon-rank-sum"><span class="header-section-number">10.21</span> Mann-Whitney U test (Wilcoxon rank-sum)</h2>
@@ -3107,6 +3195,10 @@ Score</th>
 </div>
 </div>
 </div>
+<!-- notes10 -->
+<p>SAS ranks all 100 plants from shortest to tallest, ignoring species, then adds up the ranks in each group. If the two species were the same, each rank sum would be about 2,525. Pandanus has 3,736 and Ixora has 1,314 (average ranks of 74.7 and 26.3).</p>
+<p>Z = 8.35, with Pr &gt; |Z| &lt; .0001, so we reject H0. That’s the same conclusion as the t-test, and it doesn’t depend on normality or on that negative outlier.</p>
+<p>The Kruskal-Wallis test at the bottom of the output agrees, because with two groups it’s equivalent to this test.</p>
 </section>
 <section id="kruskal-wallis-test" class="level2" data-number="10.22">
 <h2 data-number="10.22" class="anchored" data-anchor-id="kruskal-wallis-test"><span class="header-section-number">10.22</span> Kruskal-Wallis test</h2>
@@ -3205,6 +3297,9 @@ Score</th>
 </div>
 </div>
 </div>
+<!-- notes10 -->
+<p>Mean ranks: Premna is highest (about 107), then Pandanus (93), then Ixora (26). The Kruskal-Wallis chi-square is 98.73, with 2 degrees of freedom, and p &lt; .0001. We reject H0, which matches the ANOVA.</p>
+<p>Like ANOVA, Kruskal-Wallis tells us that something differs, not which pairs. The mean ranks give a strong hint, though: Ixora is far below the other two.</p>
 </section>
 <section id="converting-between-character-and-numeric" class="level2" data-number="10.23">
 <h2 data-number="10.23" class="anchored" data-anchor-id="converting-between-character-and-numeric"><span class="header-section-number">10.23</span> Converting between character and numeric</h2>
@@ -3300,8 +3395,151 @@ run;</code></pre>
 </div>
 </div>
 </div>
+<!-- notes10 -->
+<p>We may need this when cleaning project data. Sometimes numbers get imported as character because of a stray letter or symbol somewhere in the file, and SAS won’t let us do math on a character column.</p>
+<p>The second argument of <code>put()</code> is a <strong>format</strong>: how to write the number as text. The second argument of <code>input()</code> is an <strong>informat</strong>: how to read the text as a number. A memory trick: PUT puts a number out as text. INPUT inputs text as a number.</p>
+<p>One gotcha: <code>put()</code> with a numeric format lines numbers up on the right, so <code>AgeChar</code> has blank spaces in front of the digits. That can matter if you compare it to text, like <code>AgeChar = "14"</code>. Wrap it in <code>strip()</code> to remove the spaces.</p>
+<section id="choosing-a-test" class="level3" data-number="10.23.1">
+<h3 data-number="10.23.1" class="anchored" data-anchor-id="choosing-a-test"><span class="header-section-number">10.23.1</span> Choosing a test</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Variables</th>
+<th>Test</th>
+<th>Non-parametric version</th>
+<th>SAS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Do two group means differ?</td>
+<td>1 numeric, 1 categorical (2 groups)</td>
+<td>Two-sample t-test</td>
+<td>Mann-Whitney U (Wilcoxon)</td>
+<td><code>PROC TTEST</code>; <code>PROC NPAR1WAY wilcoxon</code></td>
+</tr>
+<tr class="even">
+<td>Did the same subjects change?</td>
+<td>2 numeric measurements per subject</td>
+<td>Paired t-test</td>
+<td></td>
+<td><code>PROC TTEST</code> with <code>PAIRED</code></td>
+</tr>
+<tr class="odd">
+<td>Do 3+ group means differ?</td>
+<td>1 numeric, 1 categorical (3+ groups)</td>
+<td>One-way ANOVA (+ Tukey)</td>
+<td>Kruskal-Wallis</td>
+<td><code>PROC ANOVA</code> or <code>PROC GLM</code>; <code>PROC NPAR1WAY wilcoxon</code></td>
+</tr>
+<tr class="even">
+<td>Do two numeric variables move together?</td>
+<td>2 numeric</td>
+<td>Pearson correlation</td>
+<td></td>
+<td><code>PROC CORR</code></td>
+</tr>
+<tr class="odd">
+<td>Are two categorical variables related?</td>
+<td>2 categorical</td>
+<td>Chi-square test of independence</td>
+<td>Fisher’s exact test</td>
+<td><code>PROC FREQ chisq</code>; <code>PROC FREQ fisher</code></td>
+</tr>
+</tbody>
+</table>
+<p>For your final project: clean your data first, plot it before you test, pick the test that matches your question and variable types, check the assumptions, and report the result in a sentence (the test, the statistic, the p-value, and what it means in plain words).</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check yourself: Pooled or Satterthwaite?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Check Equality of Variances first. If its p-value is below 0.05, use Satterthwaite. Otherwise, use Pooled.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check yourself: why ANOVA instead of several t-tests?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Several tests inflate the chance of a false positive. ANOVA tests all groups at once, and a post-hoc test like Tukey tells us which groups differ.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check yourself: is r = 0.07 with p &lt; .0001 a strong relationship?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>No.&nbsp;It’s very weak. It’s significant only because the sample is large.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check yourself: which number is the p-value in Fisher’s exact test?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>“Pr &lt;= P”, not “Table Probability (P)”.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check yourself: what are the non-parametric versions of a two-sample t-test and one-way ANOVA?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Mann-Whitney U (Wilcoxon rank-sum), and Kruskal-Wallis.</p>
+</div>
+</div>
+</div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -3677,7 +3915,8 @@ code .sas-mac { color: #8250df; font-weight: 600; }
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3686,8 +3925,69 @@ code .sas-mac { color: #8250df; font-weight: 600; }
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3701,6 +4001,7 @@ code .sas-mac { color: #8250df; font-weight: 600; }
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3863,44 +4164,54 @@ code .sas-mac { color: #8250df; font-weight: 600; }
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3999,7 +4310,10 @@ code .sas-mac { color: #8250df; font-weight: 600; }
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/09-reshape-do-loops.html" class="pagination-link" aria-label="Reshaping Data and DO Loops">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reshaping Data and DO Loops</span></span>
