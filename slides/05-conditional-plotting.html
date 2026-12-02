@@ -4837,6 +4837,112 @@ code .sas-mac { color: #8250df; font-weight: 600; }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
     })();
     </script>
+
+    <!-- PROC SQL: draw a labeled box around the SQL part (the lines between "proc sql;" and "quit;") -->
+    <style>
+.sql-box { position: absolute; left: .2em; right: .2em; border: 2px solid #2f6feb; border-radius: 6px;
+background: rgba(47, 111, 235, .06); pointer-events: none; z-index: 0; }
+.sql-box::after { content: "SQL"; position: absolute; top: 2px; right: 6px; font: 700 11px/1.2 system-ui, sans-serif;
+color: #fff; background: #2f6feb; padding: 1px 6px; border-radius: 4px; letter-spacing: .05em; }
+</style>
+    <script>
+    (function () {
+      function textNodes(root) {
+        var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), out = [], n;
+        while ((n = w.nextNode())) out.push(n);
+        return out;
+      }
+      // put an empty marker span at the start of line k (0-based) inside pre
+      function markLine(pre, k) {
+        var numbered = pre.querySelectorAll('code > span[id]');
+        if (numbered.length) return numbered[k] || null;   // numbered code: use the line's own span (no extra spans, so numbering stays right)
+        if (k === 0) { var m0 = document.createElement('span'); m0.className = 'sql-mark'; pre.firstChild ? (pre.querySelector('code') || pre).insertBefore(m0, (pre.querySelector('code') || pre).firstChild) : pre.appendChild(m0); return m0; }
+        var count = 0, nodes = textNodes(pre);
+        for (var i = 0; i < nodes.length; i++) {
+          var t = nodes[i].nodeValue, j = -1;
+          while ((j = t.indexOf('\n', j + 1)) >= 0) {
+            count++;
+            if (count === k) {
+              var after = nodes[i].splitText(j + 1);
+              var m = document.createElement('span'); m.className = 'sql-mark';
+              after.parentNode.insertBefore(m, after);
+              return m;
+            }
+          }
+        }
+        return null;
+      }
+      function setup(pre) {
+        if (pre.dataset.sqlDone) return;
+        if (pre.closest('.sas-output')) { pre.dataset.sqlDone = '1'; return; }
+        var lines = pre.textContent.split('\n'), ranges = [], start = -1;
+        lines.forEach(function (l, i) {
+          var s = l.trim().toLowerCase();
+          if (/^proc\s+sql\b/.test(s)) start = i + 1;
+          else if (start >= 0 && /^quit\s*;/.test(s)) { if (i > start) ranges.push([start, i]); start = -1; }
+        });
+        pre.dataset.sqlDone = '1';
+        if (!ranges.length) return;
+        pre._sqlBoxes = ranges.map(function (r) { return { a: markLine(pre, r[0]), b: markLine(pre, r[1]) }; });
+      }
+      function place(pre) {
+        (pre._sqlBoxes || []).forEach(function (x) {
+          if (!x.a || !x.b) return;
+          var host = x.a.offsetParent;
+          if (!host || x.a.offsetHeight === 0 && x.a.offsetTop === 0 && x.b.offsetTop === 0) return;   // not laid out yet
+          if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+          if (!x.box) { x.box = document.createElement('div'); x.box.className = 'sql-box'; host.appendChild(x.box); }
+          var top = x.a.offsetTop, bot = x.b.offsetTop;
+          if (bot <= top) return;
+          x.box.style.top = (top - 3) + 'px';
+          x.box.style.height = (bot - top + 3) + 'px';
+        });
+      }
+      function all() { return Array.prototype.filter.call(document.querySelectorAll('pre'), function (p) { return /proc\s+sql/i.test(p.textContent); }); }
+      function run() {
+        var pres = all(); pres.forEach(setup); pres.forEach(place);
+        if (window.Reveal && Reveal.on) {
+          ['ready', 'slidechanged', 'resize'].forEach(function (ev) { Reveal.on(ev, function () { all().forEach(place); }); });
+        }
+        window.addEventListener('resize', function () { all().forEach(place); });
+        setTimeout(function () { all().forEach(place); }, 500);
+      }
+      if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+    })();
+    </script>
+
+    <!-- Book only: long output tables show the first 10 and last 3 rows, with a clickable row to show the rest -->
+    <style>
+tr.sas-more td { text-align: center !important; color: #57606a; cursor: pointer; background: #f6f8fa !important; font-style: italic; }
+tr.sas-more:hover td { color: #0b3d91; }
+tr.sas-hidden { display: none; }
+</style>
+    <script>
+    (function () {
+      function run() {
+        if (document.querySelector('.reveal .slides')) return;            // slides keep the full table
+        document.querySelectorAll('.sas-output table, .cell-output-display table').forEach(function (t) {
+          if (t.dataset.trimmed || t.closest('.import-peek')) return;
+          var body = t.tBodies[0]; if (!body) return;
+          var rows = Array.prototype.slice.call(body.rows);
+          if (rows.length <= 20) return;
+          t.dataset.trimmed = '1';
+          var hide = rows.slice(10, rows.length - 3);
+          hide.forEach(function (r) { r.classList.add('sas-hidden'); });
+          var cols = 0; Array.prototype.forEach.call(rows[0].cells, function (c) { cols += c.colSpan || 1; });
+          var more = document.createElement('tr'); more.className = 'sas-more';
+          var td = document.createElement('td'); td.colSpan = cols;
+          td.textContent = '\u22EE  ' + hide.length + ' more rows (click to show all ' + rows.length + ')';
+          more.appendChild(td);
+          body.insertBefore(more, rows[10]);
+          more.addEventListener('click', function () {
+            hide.forEach(function (r) { r.classList.remove('sas-hidden'); }); more.remove();
+          });
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+    })();
+    </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
