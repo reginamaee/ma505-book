@@ -217,7 +217,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#left-join" id="toc-left-join" class="nav-link" data-scroll-target="#left-join"><span class="header-section-number">11.16</span> Left join</a></li>
   <li><a href="#table-aliases" id="toc-table-aliases" class="nav-link" data-scroll-target="#table-aliases"><span class="header-section-number">11.17</span> Table aliases</a></li>
   <li><a href="#exercise-1" id="toc-exercise-1" class="nav-link" data-scroll-target="#exercise-1"><span class="header-section-number">11.18</span> Exercise</a></li>
-  <li><a href="#data-step-vs-proc-sql" id="toc-data-step-vs-proc-sql" class="nav-link" data-scroll-target="#data-step-vs-proc-sql"><span class="header-section-number">11.19</span> DATA step vs <code>PROC SQL</code></a></li>
+  <li><a href="#data-step-vs-proc-sql" id="toc-data-step-vs-proc-sql" class="nav-link" data-scroll-target="#data-step-vs-proc-sql"><span class="header-section-number">11.19</span> DATA step vs <code>PROC SQL</code></a>
+  <ul class="collapse">
+  <li><a href="#side-by-side" id="toc-side-by-side" class="nav-link" data-scroll-target="#side-by-side"><span class="header-section-number">11.19.1</span> Side by side</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -263,6 +266,8 @@ ul.task-list li input[type="checkbox"] {
 <li>analysis</li>
 </ul>
 <p>It is flexible and efficient with large datasets, complex queries, and joining tables. That makes it one of the main languages used with major database systems.</p>
+<!-- notes11 -->
+<p>People say “S-Q-L” or “sequel,” and both are fine. A relational database is a collection of tables that are related to each other through shared columns, like a student table and a teacher table. If you’ve heard of MySQL, PostgreSQL, Oracle, or SQL Server, those all use SQL. It’s one of the most useful skills to take from this course into a job.</p>
 </section>
 <section id="using-sql-in-sas" class="level2" data-number="11.3">
 <h2 data-number="11.3" class="anchored" data-anchor-id="using-sql-in-sas"><span class="header-section-number">11.3</span> Using SQL in SAS</h2>
@@ -273,6 +278,8 @@ ul.task-list li input[type="checkbox"] {
 <li>joins multiple tables efficiently</li>
 <li>works like the SQL in other database systems</li>
 </ul>
+<!-- notes11 -->
+<p>Why learn another way to do things? The syntax can be simpler for complex questions, it joins tables without sorting first, and it works like the SQL in other database systems, so what you learn here carries over.</p>
 </section>
 <section id="proc-sql-syntax" class="level2" data-number="11.4">
 <h2 data-number="11.4" class="anchored" data-anchor-id="proc-sql-syntax"><span class="header-section-number">11.4</span> <code>PROC SQL</code> syntax</h2>
@@ -290,6 +297,15 @@ ul.task-list li input[type="checkbox"] {
 <li><code>PROC SQL</code> ends with <code>QUIT;</code>, not <code>RUN;</code>.</li>
 </ul>
 </div>
+<!-- notes11 -->
+<p>Three rules cause most beginner errors:</p>
+<ol type="1">
+<li>The clauses must go in this order: <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>ORDER BY</code>.</li>
+<li>The whole query is <strong>one statement</strong>, so it has one semicolon, at the very end. This is different from a DATA step, where every line has its own semicolon.</li>
+<li>Columns in <code>SELECT</code> are separated by <strong>commas</strong>. In a DATA step, we list columns with spaces, like in a <code>KEEP</code> statement. Forgetting a comma is probably the number one SQL error.</li>
+</ol>
+<p><code>PROC SQL</code> ends with <code>QUIT</code>, not <code>RUN</code>. It runs each query as soon as it reaches the semicolon, so it doesn’t need <code>RUN</code>.</p>
+<p>We don’t use <code>GROUP BY</code> in this chapter. It’s how SQL computes summaries for each group, like a total for each restaurant.</p>
 </section>
 <section id="a-first-query" class="level2" data-number="11.5">
 <h2 data-number="11.5" class="anchored" data-anchor-id="a-first-query"><span class="header-section-number">11.5</span> A first query</h2>
@@ -3318,6 +3334,9 @@ quit;</code></pre>
 </div>
 </div>
 <p>Notice the commas between the columns, and there is no semicolon until the end of the query.</p>
+<!-- notes11 -->
+<p>This gives the same report as <code>PROC PRINT</code> with a <code>VAR</code> statement. <code>MSRP</code> keeps its dollar format, because SQL uses the formats stored with the table.</p>
+<p>It prints all 428 cars. To see just a few rows, add <code>outobs=</code> to the <code>PROC SQL</code> line, like <code>proc sql outobs=10;</code>. It works like <code>obs=10</code> in <code>PROC PRINT</code>. To select every column, write <code>select *</code> instead of listing them.</p>
 </section>
 <section id="where-and-order-by" class="level2" data-number="11.6">
 <h2 data-number="11.6" class="anchored" data-anchor-id="where-and-order-by"><span class="header-section-number">11.6</span> <code>WHERE</code> and <code>ORDER BY</code></h2>
@@ -4376,6 +4395,11 @@ quit;</code></pre>
 </div>
 </div>
 </div>
+<!-- notes11 -->
+<p><code>WHERE</code> works just like the <code>WHERE</code> we already know, with the same operators and rules. <code>DESC</code> sorts from highest to lowest, and the default is lowest to highest.</p>
+<p>Without SQL, we’d need <code>PROC SORT</code> with <code>OUT=</code> and a <code>WHERE</code>, then <code>PROC PRINT</code>. In SQL, filtering, sorting, and printing happen in one query, without changing or copying the original table.</p>
+<p>Watch the word order: in <code>PROC SORT</code>, <code>DESCENDING</code> goes <strong>before</strong> the column. In SQL, <code>DESC</code> goes <strong>after</strong> it.</p>
+<p>The most expensive car under $25,000 is the Passat GLS 1.8T wagon ($24,955), then the Odyssey LX ($24,950).</p>
 </section>
 <section id="computing-a-column" class="level2" data-number="11.7">
 <h2 data-number="11.7" class="anchored" data-anchor-id="computing-a-column"><span class="header-section-number">11.7</span> Computing a column</h2>
@@ -7408,6 +7432,10 @@ quit;</code></pre>
 </div>
 </div>
 </div>
+<!-- notes11 -->
+<p>In a DATA step, we’d write <code>AVG_MPG = (MPG_Highway + MPG_City)/2;</code>. In SQL, it’s the same calculation with the name <strong>after</strong>: expression, then <code>AS</code>, then the new name. The Acura MDX averages 20, and the Chevy Cavalier gets 31.5.</p>
+<p>The plus sign works the same as in a DATA step: if either value is missing, the result is missing. We can use SAS functions here too, like <code>mean(MPG_Highway, MPG_City)</code>, which skips missing values.</p>
+<p>To filter on a column we just computed, we can’t write <code>where AVG_MPG &gt; 30</code>, because <code>AVG_MPG</code> isn’t in the input table. In SAS, we write <code>where calculated AVG_MPG &gt; 30</code>. The word <code>CALCULATED</code> tells SAS to use the column we computed in this query.</p>
 </section>
 <section id="storm-data" class="level2" data-number="11.8">
 <h2 data-number="11.8" class="anchored" data-anchor-id="storm-data"><span class="header-section-number">11.8</span> Storm data</h2>
@@ -7519,6 +7547,14 @@ run;</code></pre>
 </tbody>
 </table>
 </div>
+<!-- notes11 -->
+<p>This is real storm data: tropical storms, hurricanes, and typhoons from around the world. <code>dbms=xlsx</code> reads an Excel file, and the <code>SHEET=</code> statement says which sheet to read. We run <code>PROC IMPORT</code> once for each sheet.</p>
+<ul>
+<li><code>storm_summary</code> has one row per storm: season, name, basin, type, maximum wind speed, and start date.</li>
+<li><code>storm_basincodes</code> is a small lookup table that turns basin codes, like WP, into names, like West Pacific.</li>
+<li><code>storm_damage</code> lists the costliest storms, with an event name, date, summary, and cost.</li>
+</ul>
+<p><code>storm_summary</code> has the basin code but not its name, and <code>storm_basincodes</code> has the names. That’s a hint about what we’ll do later: join them.</p>
 </section>
 <section id="what-does-this-code-do" class="level2" data-number="11.9">
 <h2 data-number="11.9" class="anchored" data-anchor-id="what-does-this-code-do"><span class="header-section-number">11.9</span> What does this code do?</h2>
@@ -26258,6 +26294,10 @@ quit;</code></pre>
 </div>
 </div>
 <p>It lists the season, name, start date, and maximum wind speed of every storm. <code>format=</code> works right in the <code>SELECT</code> clause.</p>
+<!-- notes11 -->
+<p>In <code>PROC SQL</code>, we can apply a format right in the <code>SELECT</code> clause by writing <code>FORMAT=</code> after the column. So <code>StartDate</code> displays as month/day/year.</p>
+<p>Real data has gaps. The first storm has no name, and some wind speeds are missing.</p>
+<p>Some storms in the 1980 season, like Albine, started in November 1979. Those are Southern Hemisphere storms. Their storm season runs from about November to April, so one season spans two calendar years. Details like this are worth noticing before you analyze.</p>
 </section>
 <section id="titles-functions-and-filters" class="level2" data-number="11.10">
 <h2 data-number="11.10" class="anchored" data-anchor-id="titles-functions-and-filters"><span class="header-section-number">11.10</span> Titles, functions, and filters</h2>
@@ -26403,6 +26443,9 @@ title;</code></pre>
 </div>
 </div>
 <p><code>propcase()</code> changes <code>PATRICIA</code> to <code>Patricia</code>. We can use SAS functions inside <code>SELECT</code>, just like in a DATA step.</p>
+<!-- notes11 -->
+<p><code>propcase()</code> capitalizes the first letter of each word, so PATRICIA becomes Patricia. We can use any SAS function inside <code>SELECT</code>, just like in a DATA step. <code>ORDER BY</code> with two columns sorts by wind speed first, then breaks ties alphabetically by name.</p>
+<p>There are 18 storms. Patricia (2015) is at the top with 213 mph, one of the strongest hurricanes ever recorded. Then Wilma (2005) at 184, then Rick and Rita, tied at 178, in alphabetical order. Katrina is further down at 173.</p>
 </section>
 <section id="creating-a-table" class="level2" data-number="11.11">
 <h2 data-number="11.11" class="anchored" data-anchor-id="creating-a-table"><span class="header-section-number">11.11</span> Creating a table</h2>
@@ -26426,6 +26469,9 @@ create table ma505.cat5_storm as
 quit;</code></pre>
 </div>
 <p>There is no report this time. Check the log, or open <code>MA505.CAT5_STORM</code> in the Libraries pane.</p>
+<!-- notes11 -->
+<p>This time there’s no report in the Results tab, because the result went into a table. The log says <code>MA505.CAT5_STORM</code> was created with 18 rows and 4 columns.</p>
+<p>One query did what would take a DATA step with a <code>WHERE</code> and a function, plus a <code>PROC SORT</code>. That’s what people mean when they say SQL can be shorter.</p>
 </section>
 <section id="exercise" class="level2" data-number="11.12">
 <h2 data-number="11.12" class="anchored" data-anchor-id="exercise"><span class="header-section-number">11.12</span> Exercise</h2>
@@ -26517,6 +26563,9 @@ quit;</code></pre>
 </div>
 </div>
 </div>
+<!-- notes11 -->
+<p>In the <code>WHERE</code>, the number has no commas and no dollar sign. A format only changes how a number looks, so in code we write the plain number: 25 followed by 9 zeros. <code>DOLLAR20.</code> needs a width of 20 to fit a value like $161,300,000,000.</p>
+<p>Hurricane Katrina (2005) had the highest cost, about $161.3 billion. Then Harvey (2017) at $125 billion, and Maria (2017) at $90 billion. Eight storms cost more than $25 billion, and three of them were in 2017: Harvey, Maria, and Irma.</p>
 </section>
 <section id="joining-tables" class="level2" data-number="11.13">
 <h2 data-number="11.13" class="anchored" data-anchor-id="joining-tables"><span class="header-section-number">11.13</span> Joining tables</h2>
@@ -26584,6 +26633,9 @@ run;</code></pre>
 </tbody>
 </table>
 </div>
+<!-- notes11 -->
+<p>Joins do the same job as <code>MERGE</code>, with one big advantage: no sorting first. SQL handles the matching for us.</p>
+<p><code>class_update</code> has <code>Name</code>, <code>Age</code>, and <code>GPA</code>. <code>class_teachers</code> has <code>Name</code>, <code>Grade</code>, and <code>Teacher</code>. The column they share is <code>Name</code>, so that’s how we match them. <code>class_update</code> has one student who isn’t in <code>class_teachers</code>. We’ll meet him soon.</p>
 </section>
 <section id="inner-join" class="level2" data-number="11.14">
 <h2 data-number="11.14" class="anchored" data-anchor-id="inner-join"><span class="header-section-number">11.14</span> Inner join</h2>
@@ -26659,6 +26711,9 @@ quit;</code></pre>
 </div>
 </div>
 </div>
+<!-- notes11 -->
+<p><code>ON</code> says how the rows match: a row from one table matches a row from the other when their names are equal. Each column in <code>ON</code> has the table name in front, because both tables have a column called <code>Name</code>.</p>
+<p>There are 8 rows, but there’s a problem: we didn’t select <code>Name</code>, so we can’t tell which student each row is.</p>
 </section>
 <section id="qualifying-column-names" class="level2" data-number="11.15">
 <h2 data-number="11.15" class="anchored" data-anchor-id="qualifying-column-names"><span class="header-section-number">11.15</span> Qualifying column names</h2>
@@ -26744,6 +26799,9 @@ quit;</code></pre>
 </div>
 </div>
 </div>
+<!-- notes11 -->
+<p>If we wrote just <code>Name</code>, SAS would give an error saying the reference is ambiguous, because both tables have a <code>Name</code> column. We only have to qualify columns that are in both tables. <code>Grade</code>, <code>Age</code>, and <code>Teacher</code> each come from only one table.</p>
+<p>Notice the order: Sam, Alex, Taylor, Jordan. It’s not alphabetical. Without <code>ORDER BY</code>, SQL doesn’t promise any particular order. If you need a specific order, always add <code>ORDER BY</code>.</p>
 </section>
 <section id="left-join" class="level2" data-number="11.16">
 <h2 data-number="11.16" class="anchored" data-anchor-id="left-join"><span class="header-section-number">11.16</span> Left join</h2>
@@ -26831,6 +26889,10 @@ quit;</code></pre>
 </div>
 </div>
 <p>Look at David. He is in <code>class_update</code> but not in <code>class_teachers</code>, so his <code>Grade</code> and <code>Teacher</code> are missing. An inner join would leave him out.</p>
+<!-- notes11 -->
+<p>Now there are 9 rows. David Reyes is in <code>class_update</code>, but not in <code>class_teachers</code>.</p>
+<p>Which join should you use? It depends on the question. If you only care about students who have a teacher, use an inner join. If you want every student, and want to see who’s missing a teacher, use a left join. A left join followed by a check for missing values is a great way to find records that didn’t match.</p>
+<p>Compared to <code>MERGE</code>: a merge keeps unmatched rows from <strong>both</strong> tables. A left join keeps unmatched rows only from the <strong>left</strong> table. An inner join keeps only the matches.</p>
 </section>
 <section id="table-aliases" class="level2" data-number="11.17">
 <h2 data-number="11.17" class="anchored" data-anchor-id="table-aliases"><span class="header-section-number">11.17</span> Table aliases</h2>
@@ -26924,6 +26986,9 @@ quit;</code></pre>
 </div>
 </div>
 </div>
+<!-- notes11 -->
+<p>The result is exactly the same as before. The alias just saves typing and makes the query easier to read.</p>
+<p>The alias is defined in <code>FROM</code> but used in <code>SELECT</code>, which comes earlier in the query. That’s fine, because SQL reads the whole query before running it.</p>
 </section>
 <section id="exercise-1" class="level2" data-number="11.18">
 <h2 data-number="11.18" class="anchored" data-anchor-id="exercise-1"><span class="header-section-number">11.18</span> Exercise</h2>
@@ -48687,6 +48752,9 @@ quit;</code></pre>
 </div>
 </div>
 </div>
+<!-- notes11 -->
+<p>Every storm now has its full basin name, like West Pacific or South Indian. The 2016 season comes first because of <code>order by Season desc</code>.</p>
+<p>This is an inner join, so a storm with a basin code that isn’t in <code>storm_basincodes</code> would be left out. To keep every storm, we’d use a left join, with <code>storm_summary</code> on the left.</p>
 </section>
 <section id="data-step-vs-proc-sql" class="level2" data-number="11.19">
 <h2 data-number="11.19" class="anchored" data-anchor-id="data-step-vs-proc-sql"><span class="header-section-number">11.19</span> DATA step vs <code>PROC SQL</code></h2>
@@ -48710,8 +48778,149 @@ quit;</code></pre>
 </ul>
 </div>
 </div>
+<!-- notes11 -->
+<p>In practice, most SAS programmers use both. Use SQL for joining, filtering, and summarizing. Use the DATA step when you need row-by-row logic, like <code>RETAIN</code>, <code>FIRST.</code> and <code>LAST.</code>, DO loops, or <code>OUTPUT</code> to several tables. For your final project, use whichever one lets you explain your steps most clearly.</p>
+<section id="side-by-side" class="level3" data-number="11.19.1">
+<h3 data-number="11.19.1" class="anchored" data-anchor-id="side-by-side"><span class="header-section-number">11.19.1</span> Side by side</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>DATA step / procedures</th>
+<th><code>PROC SQL</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Choose columns</td>
+<td><code>KEEP</code> or <code>VAR</code></td>
+<td><code>select col1, col2</code></td>
+</tr>
+<tr class="even">
+<td>Filter rows</td>
+<td><code>WHERE</code></td>
+<td><code>where ...</code></td>
+</tr>
+<tr class="odd">
+<td>Sort</td>
+<td><code>PROC SORT</code> with <code>BY</code></td>
+<td><code>order by col</code> (<code>DESC</code> after the column)</td>
+</tr>
+<tr class="even">
+<td>New column</td>
+<td><code>New = expression;</code></td>
+<td><code>expression as New</code></td>
+</tr>
+<tr class="odd">
+<td>Format a column</td>
+<td><code>FORMAT</code> statement</td>
+<td><code>col format=dollar10.</code></td>
+</tr>
+<tr class="even">
+<td>Save a table</td>
+<td><code>DATA</code> statement</td>
+<td><code>create table name as select ...</code></td>
+</tr>
+<tr class="odd">
+<td>Combine side by side</td>
+<td>Sort both, then <code>MERGE</code> with <code>BY</code></td>
+<td>Inner or left join with <code>ON</code>, no sorting</td>
+</tr>
+<tr class="even">
+<td>End the step</td>
+<td><code>RUN</code></td>
+<td><code>QUIT</code></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check yourself: how does PROC SQL end?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>QUIT</code>, not <code>RUN</code>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check yourself: how many semicolons does one query have?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>One, at the end. And columns in <code>SELECT</code> are separated by commas.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check yourself: what is the difference between running a query and adding CREATE TABLE?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A query makes a report. <code>CREATE TABLE</code> saves the result as a table, with no report.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check yourself: do you need to sort tables before a join?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>No.&nbsp;That’s one big difference from <code>MERGE</code>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check yourself: what is the difference between an inner join and a left join?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>An inner join keeps only rows that match in both tables. A left join keeps every row from the left table, with missing values where there’s no match.</p>
+</div>
+</div>
+</div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
