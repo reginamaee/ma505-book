@@ -18,3 +18,4 @@ All code runs in **SAS OnDemand for Academics**, a free version of SAS Studio th
 - [BY Groups and Merging](slides/08-by-groups-merging.html)
 - [Reshaping Data and DO Loops](slides/09-reshape-do-loops.html)
 - [Statistical Tests in SAS](slides/10-statistical-tests.html)
+- [PROC SQL](slides/11-proc-sql.html)

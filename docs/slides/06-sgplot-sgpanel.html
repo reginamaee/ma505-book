@@ -1048,6 +1048,16 @@ table.pdv tr.dots td { background: none; color: #888; padding: 0; line-height: 1
 .reveal .pdv-walk.wide .pdv-ins .pdv-in { max-width: none; margin: 0; }
 .reveal .pdv-walk.wide .out-table table.mini { font-size: .5em; }
 .reveal .pdv-walk.wide .out-table .pdv-cap { font-size: .5em; }
+
+.import-peek { margin: .6em 0; }
+.import-peek .pdv-cap { margin-bottom: .1em; }
+.import-peek table.mini { font-size: .75em; margin: 0 0 .5em 0; }
+.reveal .import-peek { position: absolute; top: 0; right: 0; max-width: 44%; margin: 0; padding: .3em .5em; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; z-index: 2; text-align: left; }
+.reveal .import-peek table.mini { font-size: .42em; margin: 0 0 .3em 0; }
+.reveal .import-peek .pdv-cap { font-size: .42em; }
+.reveal section:has(.import-peek) > h2, .reveal section:has(.import-peek) > p { max-width: 54%; }
+.reveal section:has(.import-peek) .cell { max-width: 60%; }
+.reveal section:has(.import-peek) .cell pre code { font-size: .9em; }
 </style>
   <style type="text/css">.reveal
 div.sourceCode

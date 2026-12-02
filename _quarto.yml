@@ -20,6 +20,7 @@ book:
     - chapters/08-by-groups-merging.ipynb
     - chapters/09-reshape-do-loops.ipynb
     - chapters/10-statistical-tests.ipynb
+    - chapters/11-proc-sql.ipynb
     # To publish a draft: move it from _drafts/ into chapters/ and list it here
 
 # Notebooks are NOT re-run when the book is built.
